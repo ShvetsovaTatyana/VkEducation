@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStoreScreen
+package com.github.shvetsovaTatyana.vkEducation.presentation.ruStoreScreen
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

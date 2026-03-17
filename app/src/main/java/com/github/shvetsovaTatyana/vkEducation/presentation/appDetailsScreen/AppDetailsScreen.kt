@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.appDetailsScreen
+package com.github.shvetsovaTatyana.vkEducation.presentation.appDetailsScreen
 
 
 import ScreenshotsList
@@ -37,8 +37,6 @@ fun AppDetailsScreen(
 ) {
     val viewModel: AppDetailsViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsState()
-
-    //val app = remember { uiState.getApp() }
 
     val context = LocalContext.current
     val underDevelopmentText = stringResource(R.string.under_developement)

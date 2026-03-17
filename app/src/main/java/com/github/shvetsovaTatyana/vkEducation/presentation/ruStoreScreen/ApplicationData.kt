@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStoreScreen
+package com.github.shvetsovaTatyana.vkEducation.presentation.ruStoreScreen
 
 data class ApplicationData(
     val icon: Int,

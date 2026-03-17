@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStoreScreen
+package com.github.shvetsovaTatyana.vkEducation.presentation.ruStoreScreen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.github.shvetsovaTatyana.vkEducation.ruStoreScreen.StoreViewModel
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.Gray01
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.RuStoreBlue
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
@@ -52,7 +51,7 @@ fun RuStoreScreen(navController: NavController) {
     Scaffold(
         snackbarHost = { SnackbarHost(snackBarHostState) },
         modifier = Modifier.navigationBarsPadding(),
-        topBar = { ClickableHeader(onLogoClicked = { viewModel.onLogoClicked() }) },
+        topBar = { Header(onLogoClicked = { viewModel.onLogoClicked() }) },
         containerColor = RuStoreBlue
     ) { paddingValues ->
         LazyColumn(

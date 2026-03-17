@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.appDetailsScreen
+package com.github.shvetsovaTatyana.vkEducation.presentation.appDetailsScreen
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.asStateFlow
 class AppDetailsViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(AppDetailsUiState())
     val uiState: StateFlow<AppDetailsUiState> = _uiState.asStateFlow()
-
 
     init {
         _uiState.value = _uiState.value.copy(app = getApp())

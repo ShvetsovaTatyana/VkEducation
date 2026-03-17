@@ -7,8 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.github.shvetsovaTatyana.vkEducation.appDetailsScreen.AppDetailsScreen
-import com.github.shvetsovaTatyana.vkEducation.ruStoreScreen.RuStoreScreen
+import com.github.shvetsovaTatyana.vkEducation.presentation.appDetailsScreen.AppDetailsScreen
+import com.github.shvetsovaTatyana.vkEducation.presentation.ruStoreScreen.RuStoreScreen
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 const val RU_STORE_ROUTE = "ruStore"

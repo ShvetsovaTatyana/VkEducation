@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.appDetailsScreen
+package com.github.shvetsovaTatyana.vkEducation.presentation.appDetailsScreen
 
 data class App(
     val name: String,

@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStoreScreen
+package com.github.shvetsovaTatyana.vkEducation.presentation.ruStoreScreen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,7 +30,7 @@ import com.github.shvetsovaTatyana.vkEducation.ui.theme.RuStoreBlue
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 @Composable
-fun Header() {
+fun Header(onLogoClicked: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -41,7 +41,11 @@ fun Header() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .clickable(onClick = onLogoClicked)
+        ) {
             Box(
                 modifier = Modifier
                     .size(36.dp)
@@ -77,23 +81,8 @@ fun Header() {
     }
 }
 
-
-@Composable
-fun ClickableHeader(
-    onLogoClicked: () -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onLogoClicked() }
-            .background(RuStoreBlue)
-    ) {
-        Header()
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 fun HeaderPreview() = VkEducationTheme {
-    Header()
+    Header(onLogoClicked = {})
 }
