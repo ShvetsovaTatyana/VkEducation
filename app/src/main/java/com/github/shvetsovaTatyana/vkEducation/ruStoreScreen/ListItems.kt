@@ -1,6 +1,7 @@
 package com.github.shvetsovaTatyana.vkEducation.ruStoreScreen
 
 import com.github.shvetsovaTatyana.vkEducation.R
+import com.github.shvetsovaTatyana.vkEducation.ruStoreScreen.ApplicationData
 
 val listItems = listOf(
     ApplicationData(

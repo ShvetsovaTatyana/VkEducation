@@ -10,23 +10,49 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.github.shvetsovaTatyana.vkEducation.ruStoreScreen.StoreViewModel
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.Gray01
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.RuStoreBlue
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
+import kotlinx.coroutines.flow.consumeAsFlow
 
 @Composable
 fun RuStoreScreen(navController: NavController) {
+    val viewModel: StoreViewModel = viewModel()
+    val uiState by viewModel.uiState.collectAsState()
+
+    val snackBarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(Unit) {
+        viewModel.snackBarChannel.consumeAsFlow().collect { message ->
+            snackBarHostState.showSnackbar(
+                message = message,
+                actionLabel = "ОК",
+                duration = SnackbarDuration.Short
+            )
+        }
+    }
+
     Scaffold(
+        snackbarHost = { SnackbarHost(snackBarHostState) },
         modifier = Modifier.navigationBarsPadding(),
-        topBar = { Header() },
+        topBar = { ClickableHeader(onLogoClicked = { viewModel.onLogoClicked() }) },
         containerColor = RuStoreBlue
     ) { paddingValues ->
         LazyColumn(
@@ -37,9 +63,9 @@ fun RuStoreScreen(navController: NavController) {
                 .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
                 .background(Color.White),
         ) {
-            itemsIndexed(listItems) { index, item ->
+            itemsIndexed(uiState.applications) { index, item ->
                 ApplicationItem(item, navController = navController)
-                if (index < listItems.lastIndex) {
+                if (index < uiState.applications.lastIndex) {
                     Divider(
                         color = Gray01,
                         thickness = 1.dp,

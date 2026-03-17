@@ -23,6 +23,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.github.shvetsovaTatyana.vkEducation.DETAIL_ROUTE
 import com.github.shvetsovaTatyana.vkEducation.R
+import com.github.shvetsovaTatyana.vkEducation.ruStoreScreen.ApplicationData
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 @Composable

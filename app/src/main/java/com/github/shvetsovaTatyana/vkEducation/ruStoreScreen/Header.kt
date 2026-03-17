@@ -1,6 +1,7 @@
 package com.github.shvetsovaTatyana.vkEducation.ruStoreScreen
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -73,6 +74,21 @@ fun Header() {
                 tint = Color.White,
             )
         }
+    }
+}
+
+
+@Composable
+fun ClickableHeader(
+    onLogoClicked: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onLogoClicked() }
+            .background(RuStoreBlue)
+    ) {
+        Header()
     }
 }
 
