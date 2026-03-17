@@ -29,7 +29,6 @@ import androidx.navigation.compose.rememberNavController
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.Gray01
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.RuStoreBlue
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
-import kotlinx.coroutines.flow.consumeAsFlow
 
 @Composable
 fun RuStoreScreen(navController: NavController) {
@@ -39,10 +38,9 @@ fun RuStoreScreen(navController: NavController) {
     val snackBarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
-        viewModel.snackBarChannel.consumeAsFlow().collect { message ->
+        viewModel.snackBarChannel.collect { message ->
             snackBarHostState.showSnackbar(
                 message = message,
-                actionLabel = "ОК",
                 duration = SnackbarDuration.Short
             )
         }
