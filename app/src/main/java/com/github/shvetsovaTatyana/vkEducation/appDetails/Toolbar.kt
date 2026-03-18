@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.presentation.appDetailsScreen
+package com.github.shvetsovaTatyana.vkEducation.appDetails
 
 
 import androidx.compose.foundation.layout.Arrangement

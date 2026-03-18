@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.presentation.appDetailsScreen
+package com.github.shvetsovaTatyana.vkEducation.appDetails
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

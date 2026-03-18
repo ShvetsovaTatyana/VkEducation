@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.presentation.ruStoreScreen
+package com.github.shvetsovaTatyana.vkEducation.ruStore
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues

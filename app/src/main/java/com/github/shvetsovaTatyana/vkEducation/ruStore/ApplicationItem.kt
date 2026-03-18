@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.presentation.ruStoreScreen
+package com.github.shvetsovaTatyana.vkEducation.ruStore
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -23,10 +23,11 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.github.shvetsovaTatyana.vkEducation.DETAIL_ROUTE
 import com.github.shvetsovaTatyana.vkEducation.R
+import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationEntities
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 @Composable
-fun ApplicationItem(item: ApplicationData, navController: NavController) {
+fun ApplicationItem(item: ApplicationEntities, navController: NavController) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -72,7 +73,7 @@ fun ApplicationItem(item: ApplicationData, navController: NavController) {
 fun ListOfApplicationsPreview() = VkEducationTheme {
     val navController = rememberNavController()
     ApplicationItem(
-        item = ApplicationData(
+        item = ApplicationEntities(
             icon = R.drawable.icons_sberbank,
             name = "СберБанк Онлайн - с Салютом",
             category = "Больше чем банк",
