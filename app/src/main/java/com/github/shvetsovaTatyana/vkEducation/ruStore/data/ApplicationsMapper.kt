@@ -1,10 +1,10 @@
 package com.github.shvetsovaTatyana.vkEducation.ruStore.data
 
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationEntities
+import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationEntity
 
 class ApplicationsMapper {
-    fun toDomain(applicationsDto: ApplicationsDto): ApplicationEntities =
-        ApplicationEntities(
+    fun toDomain(applicationsDto: ApplicationsDto): ApplicationEntity =
+        ApplicationEntity(
             icon = applicationsDto.iconUrl.toInt(),
             name = applicationsDto.name,
             description = applicationsDto.description,

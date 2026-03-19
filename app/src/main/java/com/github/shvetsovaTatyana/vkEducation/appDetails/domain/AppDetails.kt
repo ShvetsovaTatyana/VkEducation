@@ -1,6 +1,6 @@
-package com.github.shvetsovaTatyana.vkEducation.appDetails
+package com.github.shvetsovaTatyana.vkEducation.appDetails.domain
 
-data class App(
+data class AppDetails(
     val name: String,
     val developer: String,
     val category: Category,

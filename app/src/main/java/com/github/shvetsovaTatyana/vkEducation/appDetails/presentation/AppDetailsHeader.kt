@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.appDetails
+package com.github.shvetsovaTatyana.vkEducation.appDetails.presentation
 
 
 import androidx.compose.foundation.layout.Column
@@ -25,12 +25,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.github.shvetsovaTatyana.vkEducation.R
+import com.github.shvetsovaTatyana.vkEducation.appDetails.domain.AppDetails
+import com.github.shvetsovaTatyana.vkEducation.appDetails.domain.Category
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 import kotlin.math.roundToInt
 
 @Composable
 fun AppDetailsHeader(
-    app: App,
+    app: AppDetails,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -106,7 +108,7 @@ private fun getCategoryText(category: Category): String = when (category) {
 @Preview
 @Composable
 private fun Preview() {
-    val app = App(
+    val app = AppDetails(
         name = "Гильдия Героев: Экшен ММО РПГ",
         developer = "VK Play",
         category = Category.GAME,

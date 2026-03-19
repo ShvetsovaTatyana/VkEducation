@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.appDetails
+package com.github.shvetsovaTatyana.vkEducation.appDetails.presentation
 
 
 import androidx.compose.foundation.layout.Column
