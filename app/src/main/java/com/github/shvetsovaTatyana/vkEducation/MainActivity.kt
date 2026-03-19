@@ -4,14 +4,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.github.shvetsovaTatyana.vkEducation.appDetails.presentation.AppDetailsScreen
+import com.github.shvetsovaTatyana.vkEducation.ruStore.presentation.RuStoreScreen
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
+
+const val RU_STORE_ROUTE = "ruStore"
+const val DETAIL_ROUTE = "detail"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,29 +20,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             VkEducationTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val navController = rememberNavController()
+                NavHost(navController = navController, startDestination = RU_STORE_ROUTE) {
+                    composable(RU_STORE_ROUTE) { RuStoreScreen(navController) }
+                    composable(DETAIL_ROUTE) { backStackEntry ->
+                        AppDetailsScreen(
+                            navController = navController
+                        )
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    VkEducationTheme {
-        Greeting("Android")
     }
 }
