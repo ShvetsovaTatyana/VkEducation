@@ -2,22 +2,19 @@ package com.github.shvetsovaTatyana.vkEducation.ruStore.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.github.shvetsovaTatyana.vkEducation.ruStore.data.ApplicationsApi
-import com.github.shvetsovaTatyana.vkEducation.ruStore.data.ApplicationsMapper
-import com.github.shvetsovaTatyana.vkEducation.ruStore.data.ApplicationsMockRepositoryImpl
 import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationsRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class StoreViewModel : ViewModel() {
-    private val applicationsRepository: ApplicationsRepository = ApplicationsMockRepositoryImpl(
-        mapper = ApplicationsMapper(),
-        api = ApplicationsApi()
-    )
+@HiltViewModel
+class StoreViewModel @Inject constructor(private val applicationsRepository: ApplicationsRepository) :
+    ViewModel() {
     private val _uiState = MutableStateFlow(StoreUiState())
     val uiState: StateFlow<StoreUiState> = _uiState.asStateFlow()
 
@@ -25,7 +22,7 @@ class StoreViewModel : ViewModel() {
     val snackBarChannel = _snackBarChannel.receiveAsFlow()
 
     init {
-      getApplications()
+        getApplications()
     }
 
     fun onLogoClicked() {

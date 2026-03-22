@@ -23,7 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.Gray01
@@ -32,7 +32,7 @@ import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 @Composable
 fun RuStoreScreen(navController: NavController) {
-    val viewModel: StoreViewModel = viewModel()
+    val viewModel: StoreViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     val snackBarHostState = remember { SnackbarHostState() }

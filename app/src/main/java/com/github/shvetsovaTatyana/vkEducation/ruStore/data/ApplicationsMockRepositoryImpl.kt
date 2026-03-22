@@ -2,8 +2,9 @@ package com.github.shvetsovaTatyana.vkEducation.ruStore.data
 
 import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationEntity
 import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationsRepository
+import javax.inject.Inject
 
-class ApplicationsMockRepositoryImpl(
+class ApplicationsMockRepositoryImpl @Inject constructor(
     val mapper: ApplicationsMapper,
     val api: ApplicationsApi
 ) : ApplicationsRepository {

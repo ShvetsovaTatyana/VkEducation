@@ -10,10 +10,12 @@ import androidx.navigation.compose.rememberNavController
 import com.github.shvetsovaTatyana.vkEducation.appDetails.presentation.AppDetailsScreen
 import com.github.shvetsovaTatyana.vkEducation.ruStore.presentation.RuStoreScreen
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
+import dagger.hilt.android.AndroidEntryPoint
 
 const val RU_STORE_ROUTE = "ruStore"
 const val DETAIL_ROUTE = "detail"
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

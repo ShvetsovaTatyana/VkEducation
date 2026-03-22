@@ -2,23 +2,19 @@ package com.github.shvetsovaTatyana.vkEducation.appDetails.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.github.shvetsovaTatyana.vkEducation.appDetails.data.AppDetailsApi
-import com.github.shvetsovaTatyana.vkEducation.appDetails.data.AppDetailsMapper
-import com.github.shvetsovaTatyana.vkEducation.appDetails.data.AppDetailsRepositoryImpl
 import com.github.shvetsovaTatyana.vkEducation.appDetails.domain.AppRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class AppDetailsViewModel : ViewModel() {
+@HiltViewModel
+class AppDetailsViewModel @Inject constructor(private val appDetailsRepository: AppRepository) :
+    ViewModel() {
     private val _uiState = MutableStateFlow(AppDetailsUiState())
     val uiState: StateFlow<AppDetailsUiState> = _uiState.asStateFlow()
-
-    private val appDetailsRepository: AppRepository = AppDetailsRepositoryImpl(
-        mapper = AppDetailsMapper(),
-        api = AppDetailsApi()
-    )
 
     init {
         getAppDetails()
