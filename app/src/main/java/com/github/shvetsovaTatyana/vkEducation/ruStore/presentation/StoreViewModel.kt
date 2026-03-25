@@ -13,9 +13,12 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class StoreViewModel @Inject constructor(private val applicationsRepository: ApplicationsRepository) :
+class StoreViewModel @Inject constructor(
+    private val applicationsRepository: ApplicationsRepository
+) :
     ViewModel() {
-    private val _uiState = MutableStateFlow(StoreUiState())
+    private val _uiState: MutableStateFlow<StoreUiState> =
+        MutableStateFlow(StoreUiState.Loading)
     val uiState: StateFlow<StoreUiState> = _uiState.asStateFlow()
 
     private val _snackBarChannel = Channel<String>()
@@ -33,7 +36,11 @@ class StoreViewModel @Inject constructor(private val applicationsRepository: App
 
     private fun getApplications() =
         viewModelScope.launch {
-            val applicationsList = applicationsRepository.getAllApplications()
-            _uiState.value = _uiState.value.copy(applications = applicationsList)
+            try {
+                val applicationsList = applicationsRepository.getAllApplications()
+                _uiState.value = StoreUiState.Success(applicationList = applicationsList)
+            } catch (e: Exception) {
+                _uiState.value = StoreUiState.Error(message = "Ошибка загрузки: ${e.message}")
+            }
         }
 }

@@ -60,16 +60,26 @@ fun RuStoreScreen(navController: NavController) {
                 .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
                 .background(Color.White),
         ) {
-            itemsIndexed(uiState.applications) { index, item ->
-                ApplicationItem(item, navController = navController)
-                if (index < uiState.applications.lastIndex) {
-                    Divider(
-                        color = Gray01,
-                        thickness = 1.dp,
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
+            when (uiState) {
+                is StoreUiState.Error -> {}
+                StoreUiState.Loading -> {}
+                is StoreUiState.Success -> {
+                    val applicationsList = (uiState as StoreUiState.Success).applicationList
+                    itemsIndexed(applicationsList)
+                    { index, item ->
+                        ApplicationItem(item, navController = navController)
+                        if (index < applicationsList.lastIndex
+                        ) {
+                            Divider(
+                                color = Gray01,
+                                thickness = 1.dp,
+                                modifier = Modifier.padding(horizontal = 16.dp)
+                            )
+                        }
+                    }
                 }
             }
+
         }
     }
 }

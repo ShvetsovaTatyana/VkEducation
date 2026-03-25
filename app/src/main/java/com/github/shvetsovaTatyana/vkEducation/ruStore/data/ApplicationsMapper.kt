@@ -5,7 +5,8 @@ import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationEntity
 class ApplicationsMapper {
     fun toDomain(applicationsDto: ApplicationsDto): ApplicationEntity =
         ApplicationEntity(
-            icon = applicationsDto.iconUrl.toInt(),
+            id = applicationsDto.id,
+            icon = applicationsDto.iconUrl,
             name = applicationsDto.name,
             description = applicationsDto.description,
             category = applicationsDto.category
