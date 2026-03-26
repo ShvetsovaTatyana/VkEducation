@@ -53,58 +53,58 @@ fun AppDetailsScreen(
             },
         )
         Spacer(Modifier.height(8.dp))
-        uiState.app?.let {
-            AppDetailsHeader(
-                app = it,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
+        when (uiState) {
+            is AppDetailsUiState.Error -> {}
+            AppDetailsUiState.Loading -> {}
+            is AppDetailsUiState.Success -> {
+                val appDetails = (uiState as AppDetailsUiState.Success).appDetails
+                AppDetailsHeader(
+                    app = appDetails,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                Spacer(Modifier.height(16.dp))
+                InstallButton(
+                    onClick = {
+                        Toast.makeText(context, underDevelopmentText, Toast.LENGTH_SHORT).show()
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                )
+                Spacer(Modifier.height(12.dp))
+                ScreenshotsList(
+                    screenshotUrlList = appDetails.screenshotUrlList,
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                )
+                Spacer(Modifier.height(12.dp))
+                AppDescription(
+                    description = appDetails.description,
+                    collapsed = descriptionCollapsed,
+                    onReadMoreClick = {
+                        descriptionCollapsed = true
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                )
+                Spacer(Modifier.height(12.dp))
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                )
+                Spacer(Modifier.height(12.dp))
+                Developer(
+                    name = appDetails.developer,
+                    onClick = {
+                        Toast.makeText(context, underDevelopmentText, Toast.LENGTH_SHORT).show()
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp),
+                )
+            }
         }
-        Spacer(Modifier.height(16.dp))
-        InstallButton(
-            onClick = {
-                Toast.makeText(context, underDevelopmentText, Toast.LENGTH_SHORT).show()
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-        )
-        Spacer(Modifier.height(12.dp))
-        uiState.app?.let {
-            ScreenshotsList(
-                screenshotUrlList = it.screenshotUrlList,
-                contentPadding = PaddingValues(horizontal = 16.dp),
-            )
-        }
-        Spacer(Modifier.height(12.dp))
-        uiState.app?.let {
-            AppDescription(
-                description = it.description,
-                collapsed = descriptionCollapsed,
-                onReadMoreClick = {
-                    descriptionCollapsed = true
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-            )
-        }
-        Spacer(Modifier.height(12.dp))
-        HorizontalDivider(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            color = MaterialTheme.colorScheme.outlineVariant,
-        )
-        Spacer(Modifier.height(12.dp))
-        uiState.app?.let {
-            Developer(
-                name = it.developer,
-                onClick = {
-                    Toast.makeText(context, underDevelopmentText, Toast.LENGTH_SHORT).show()
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp),
-            )
-        }
+
     }
 }
 

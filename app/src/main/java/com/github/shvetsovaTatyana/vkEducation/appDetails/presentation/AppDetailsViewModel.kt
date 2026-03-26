@@ -13,7 +13,9 @@ import javax.inject.Inject
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(private val appDetailsRepository: AppRepository) :
     ViewModel() {
-    private val _uiState = MutableStateFlow(AppDetailsUiState())
+    private val _uiState: MutableStateFlow<AppDetailsUiState> = MutableStateFlow(
+        AppDetailsUiState.Loading
+    )
     val uiState: StateFlow<AppDetailsUiState> = _uiState.asStateFlow()
 
     init {
@@ -22,8 +24,12 @@ class AppDetailsViewModel @Inject constructor(private val appDetailsRepository: 
 
     private fun getAppDetails() {
         viewModelScope.launch {
-            val appDetails = appDetailsRepository.get()
-            _uiState.value = _uiState.value.copy(app = appDetails)
+            try {
+                val appDetails = appDetailsRepository.getAppDetails(id = "")
+                _uiState.value = AppDetailsUiState.Success(appDetails = appDetails)
+            } catch (e: Exception) {
+                _uiState.value = AppDetailsUiState.Error(message = "Ошибка загрузки: ${e.message}")
+            }
         }
     }
 }

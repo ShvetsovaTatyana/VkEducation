@@ -32,7 +32,7 @@ interface ApplicationsModule {
             return retrofit.create(ApplicationsApi::class.java)
         }
 
-        @Provides
+        /*@Provides
         @Singleton
         fun provideRetrofit(): Retrofit {
             return Retrofit.Builder()
@@ -41,6 +41,6 @@ interface ApplicationsModule {
                     ignoreUnknownKeys = true
                 }.asConverterFactory("application/json".toMediaType()))
                 .build()
-        }
+        }*/
     }
 }

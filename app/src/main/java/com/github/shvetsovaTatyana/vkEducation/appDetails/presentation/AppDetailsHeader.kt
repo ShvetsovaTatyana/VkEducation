@@ -109,6 +109,7 @@ private fun getCategoryText(category: Category): String = when (category) {
 @Composable
 private fun Preview() {
     val app = AppDetails(
+        id = "",
         name = "Гильдия Героев: Экшен ММО РПГ",
         developer = "VK Play",
         category = Category.GAME,

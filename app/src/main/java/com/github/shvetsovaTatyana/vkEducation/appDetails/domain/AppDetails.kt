@@ -1,6 +1,7 @@
 package com.github.shvetsovaTatyana.vkEducation.appDetails.domain
 
 data class AppDetails(
+    val id: String,
     val name: String,
     val developer: String,
     val category: Category,

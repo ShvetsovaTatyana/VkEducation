@@ -1,5 +1,5 @@
 package com.github.shvetsovaTatyana.vkEducation.appDetails.domain
 
 interface AppRepository {
-    suspend fun get(): AppDetails
+    suspend fun getAppDetails(id: String): AppDetails
 }
