@@ -1,11 +1,12 @@
 package com.github.shvetsovaTatyana.vkEducation.appDetails.data
 
-import com.github.shvetsovaTatyana.vkEducation.appDetails.domain.Category
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class AppDetailsDto(
     val name: String,
     val developer: String,
-    val category: Category,
+    val category: String,
     val ageRating: Int,
     val size: Float,
     val iconUrl: String,

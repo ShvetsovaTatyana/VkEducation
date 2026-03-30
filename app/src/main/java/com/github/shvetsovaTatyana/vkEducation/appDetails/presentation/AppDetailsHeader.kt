@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.github.shvetsovaTatyana.vkEducation.R
 import com.github.shvetsovaTatyana.vkEducation.appDetails.domain.AppDetails
-import com.github.shvetsovaTatyana.vkEducation.appDetails.domain.Category
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 import kotlin.math.roundToInt
 
@@ -50,7 +49,7 @@ fun AppDetailsHeader(
         Spacer(Modifier.width(16.dp))
         Column {
             Text(
-                text = getCategoryText(app.category),
+                text = app.category,
                 color = MaterialTheme.colorScheme.secondary,
                 fontSize = 12.sp,
             )
@@ -99,11 +98,11 @@ fun AsyncImage(
 
 // Статичные строки, которые не приходят из бэкенда
 // нужно хранить в ресурсах (strings.xml).
-@Composable
+/*@Composable
 private fun getCategoryText(category: Category): String = when (category) {
     Category.APP -> stringResource(R.string.category_app)
     Category.GAME -> stringResource(R.string.category_game)
-}
+}*/
 
 @Preview
 @Composable
@@ -112,7 +111,7 @@ private fun Preview() {
         id = "",
         name = "Гильдия Героев: Экшен ММО РПГ",
         developer = "VK Play",
-        category = Category.GAME,
+        category = "Игры",
         ageRating = 12,
         size = 223.7f,
         screenshotUrlList = listOf(

@@ -31,16 +31,5 @@ interface ApplicationsModule {
         fun provideApi(retrofit: Retrofit): ApplicationsApi {
             return retrofit.create(ApplicationsApi::class.java)
         }
-
-        /*@Provides
-        @Singleton
-        fun provideRetrofit(): Retrofit {
-            return Retrofit.Builder()
-                .baseUrl("http://185.103.109.134")
-                .addConverterFactory(Json {
-                    ignoreUnknownKeys = true
-                }.asConverterFactory("application/json".toMediaType()))
-                .build()
-        }*/
     }
 }

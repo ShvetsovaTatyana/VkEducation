@@ -30,7 +30,7 @@ import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 fun RuStoreContent(
     content: StoreUiState.Success,
     onLogoClicked: () -> Unit,
-    navController: NavController,
+    onItemClick: (String) -> Unit
 ) {
     val snackBarHostState = remember { SnackbarHostState() }
     Scaffold(
@@ -50,7 +50,11 @@ fun RuStoreContent(
             val applicationsList = content.applicationList
             itemsIndexed(applicationsList)
             { index, item ->
-                ApplicationItem(item, navController = navController)
+                ApplicationItem(
+                    item,
+                    //navController = navController,
+                    onItemClick = onItemClick
+                )
                 if (index < applicationsList.lastIndex
                 ) {
                     Divider(
@@ -67,9 +71,9 @@ fun RuStoreContent(
 @Preview(showBackground = true)
 @Composable
 fun ContentRuStoreScreenPreview() = VkEducationTheme {
-    val navController = rememberNavController()
+    //val navController = rememberNavController()
     RuStoreContent(
-        navController = navController,
+        //navController = navController,
         content = StoreUiState.Success(
             listOf(
                 ApplicationEntity(
@@ -137,5 +141,6 @@ fun ContentRuStoreScreenPreview() = VkEducationTheme {
                 )
             ),
         ),
-        onLogoClicked = {})
+        onLogoClicked = {},
+        onItemClick = {})
 }

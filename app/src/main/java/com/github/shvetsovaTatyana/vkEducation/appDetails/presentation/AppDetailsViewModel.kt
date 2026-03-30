@@ -18,14 +18,10 @@ class AppDetailsViewModel @Inject constructor(private val appDetailsRepository: 
     )
     val uiState: StateFlow<AppDetailsUiState> = _uiState.asStateFlow()
 
-    init {
-        getAppDetails()
-    }
-
-    private fun getAppDetails() {
+    fun getAppDetails(appId: String) {
         viewModelScope.launch {
             try {
-                val appDetails = appDetailsRepository.getAppDetails(id = "")
+                val appDetails = appDetailsRepository.getAppDetails(id = appId)
                 _uiState.value = AppDetailsUiState.Success(appDetails = appDetails)
             } catch (e: Exception) {
                 _uiState.value = AppDetailsUiState.Error(message = "Ошибка загрузки: ${e.message}")

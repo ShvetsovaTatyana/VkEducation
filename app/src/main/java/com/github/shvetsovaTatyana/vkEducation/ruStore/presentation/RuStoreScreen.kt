@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.github.shvetsovaTatyana.vkEducation.DETAIL_ROUTE
 
 @Composable
 fun RuStoreScreen(navController: NavController) {
@@ -32,7 +33,7 @@ fun RuStoreScreen(navController: NavController) {
             RuStoreContent(
                 content = uiState as StoreUiState.Success,
                 onLogoClicked = { viewModel.onLogoClicked() },
-                navController = navController
+                onItemClick = { appId -> navController.navigate("detail/$appId") }
             )
         }
     }

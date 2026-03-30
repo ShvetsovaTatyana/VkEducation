@@ -17,20 +17,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
-import com.github.shvetsovaTatyana.vkEducation.DETAIL_ROUTE
 import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationEntity
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 @Composable
-fun ApplicationItem(item: ApplicationEntity, navController: NavController) {
+fun ApplicationItem(
+    item: ApplicationEntity,
+    onItemClick: (String) -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 14.dp)
-            .clickable { (navController.navigate(DETAIL_ROUTE)) },
+            .clickable { onItemClick(item.id) },
         verticalAlignment = Alignment.CenterVertically
     ) {
         AsyncImage(
@@ -76,6 +77,7 @@ fun ListOfApplicationsPreview() = VkEducationTheme {
             name = "СберБанк Онлайн - с Салютом",
             category = "Больше чем банк",
             description = "Финансы"
-        ), navController
+        ),
+        onItemClick = {}
     )
 }
