@@ -26,7 +26,8 @@ fun AppDetailsScreen(
         is AppDetailsUiState.Success -> {
             AppDetailsContent(
                 navController = navController,
-                content = uiState as AppDetailsUiState.Success
+                content = uiState as AppDetailsUiState.Success,
+                onWishlistClick = { viewModel.toggleWishlist(appId = appId) }
             )
         }
     }

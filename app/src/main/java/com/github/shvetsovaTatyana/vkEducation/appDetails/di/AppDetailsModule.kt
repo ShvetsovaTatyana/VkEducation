@@ -3,7 +3,7 @@ package com.github.shvetsovaTatyana.vkEducation.appDetails.di
 import com.github.shvetsovaTatyana.vkEducation.appDetails.data.AppDetailsApi
 import com.github.shvetsovaTatyana.vkEducation.appDetails.data.AppDetailsMapper
 import com.github.shvetsovaTatyana.vkEducation.appDetails.data.AppDetailsRepositoryImpl
-import com.github.shvetsovaTatyana.vkEducation.appDetails.domain.AppRepository
+import com.github.shvetsovaTatyana.vkEducation.appDetails.domain.AppDetailsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -15,7 +15,7 @@ import retrofit2.Retrofit
 @InstallIn(SingletonComponent::class)
 interface AppDetailsModule {
     @Binds
-    fun bindAppDetailsRepository(impl: AppDetailsRepositoryImpl): AppRepository
+    fun bindAppDetailsRepository(impl: AppDetailsRepositoryImpl): AppDetailsRepository
 
     companion object {
         @Provides

@@ -31,12 +31,14 @@ import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 fun AppDetailsContent(
     content: AppDetailsUiState.Success,
     modifier: Modifier = Modifier,
-    navController: NavController
+    navController: NavController,
+    onWishlistClick: () -> Unit
 ) {
     val context = LocalContext.current
     val underDevelopmentText = stringResource(R.string.under_developement)
 
     var descriptionCollapsed by remember { mutableStateOf(false) }
+    val isInWishlist = content.appDetails.isInWishlist
 
     Column(modifier = modifier.systemBarsPadding()) {
         Toolbar(
@@ -46,6 +48,8 @@ fun AppDetailsContent(
             onShareClick = {
                 Toast.makeText(context, underDevelopmentText, Toast.LENGTH_SHORT).show()
             },
+            onWishlistClick = { onWishlistClick() },
+            isInWishlist = isInWishlist
         )
         Spacer(Modifier.height(8.dp))
         val appDetails = content.appDetails
@@ -120,9 +124,11 @@ private fun Preview() {
                     ),
                     iconUrl = "https://static.rustore.ru/imgproxy/APsbtHxkVa4MZ0DXjnIkSwFQ_KVIcqHK9o3gHY6pvOQ/preset:web_app_icon_62/plain/https://static.rustore.ru/apk/393868735/content/ICON/3f605e3e-f5b3-434c-af4d-77bc5f38820e.png@webp",
                     description = "Легендарный рейд героев в Фэнтези РПГ. Станьте героем гильдии и зразите мастера подземелья!",
+                    isInWishlist = false
                 )
             ),
-            navController = navController
+            navController = navController,
+            onWishlistClick = {}
         )
     }
 }

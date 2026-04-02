@@ -33,7 +33,8 @@ class AppDetailsMapper() {
             } else {
                 entity.screenshotUrlList.split(",")
             },
-            description = entity.description
+            description = entity.description,
+            isInWishlist = entity.isInWishlist
         )
         return domain
     }
