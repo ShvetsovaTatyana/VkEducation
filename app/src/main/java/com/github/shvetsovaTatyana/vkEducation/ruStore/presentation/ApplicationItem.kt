@@ -19,12 +19,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationEntity
+import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.Application
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 @Composable
 fun ApplicationItem(
-    item: ApplicationEntity,
+    item: Application,
     onItemClick: (String) -> Unit
 ) {
     Row(
@@ -71,7 +71,7 @@ fun ApplicationItem(
 fun ListOfApplicationsPreview() = VkEducationTheme {
     val navController = rememberNavController()
     ApplicationItem(
-        item = ApplicationEntity(
+        item = Application(
             id = "",
             icon = "",
             name = "СберБанк Онлайн - с Салютом",

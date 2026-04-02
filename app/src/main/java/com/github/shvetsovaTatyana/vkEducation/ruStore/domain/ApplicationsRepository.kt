@@ -1,5 +1,5 @@
 package com.github.shvetsovaTatyana.vkEducation.ruStore.domain
 
 interface ApplicationsRepository {
-  suspend  fun  getAllApplications(): List<ApplicationEntity>
+  suspend  fun  getAllApplications(): List<Application>
 }

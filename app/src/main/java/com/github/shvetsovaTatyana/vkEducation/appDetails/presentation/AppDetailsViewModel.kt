@@ -17,7 +17,6 @@ class AppDetailsViewModel @Inject constructor(private val appDetailsRepository: 
         AppDetailsUiState.Loading
     )
     val uiState: StateFlow<AppDetailsUiState> = _uiState.asStateFlow()
-
     fun getAppDetails(appId: String) {
         viewModelScope.launch {
             try {

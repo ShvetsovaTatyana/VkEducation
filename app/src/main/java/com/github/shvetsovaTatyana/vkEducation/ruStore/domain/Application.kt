@@ -1,6 +1,6 @@
 package com.github.shvetsovaTatyana.vkEducation.ruStore.domain
 
-data class ApplicationEntity(
+data class Application(
     val id: String,
     val icon: String,
     val name: String,

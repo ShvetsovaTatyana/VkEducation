@@ -19,9 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationEntity
+import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.Application
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.Gray01
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.RuStoreBlue
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
@@ -76,63 +74,63 @@ fun ContentRuStoreScreenPreview() = VkEducationTheme {
         //navController = navController,
         content = StoreUiState.Success(
             listOf(
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "СберБанк Онлайн - с Салютом",
                     category = "Финансы",
                     description = "Больше чем банк"
                 ),
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "Яндекс.Браузер - с Алисой",
                     category = "Инструменты",
                     description = "Быстрый и безопасный браузер"
                 ),
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "Почта Mail.ru",
                     category = "Инструменты",
                     description = "Почтовый клиент для любых ящиков"
                 ),
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "Яндекс Навигатор",
                     category = "Транспорт",
                     description = "Парковки и заправки - по пути"
                 ),
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "Мой МТС",
                     category = "Инструменты",
                     description = "Мой МТС - центр экосистемы МТС"
                 ),
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "Яндекс - с Алисой",
                     category = "Инструменты",
                     description = "Яндекс - поиск всегда под рукой"
                 ),
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "СберБанк Онлайн - с Салютом",
                     category = "Финансы",
                     description = "Больше чем банк"
                 ),
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "Яндекс.Браузер - с Алисой",
                     category = "Инструменты",
                     description = "Быстрый и безопасный браузер"
                 ),
-                ApplicationEntity(
+                Application(
                     id = "",
                     icon = "",
                     name = "Почта Mail.ru",
