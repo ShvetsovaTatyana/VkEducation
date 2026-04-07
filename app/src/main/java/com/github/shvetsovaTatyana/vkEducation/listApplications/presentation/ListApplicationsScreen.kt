@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.presentation
+package com.github.shvetsovaTatyana.vkEducation.listApplications.presentation
 
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -9,11 +9,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.github.shvetsovaTatyana.vkEducation.DETAIL_ROUTE
 
 @Composable
 fun RuStoreScreen(navController: NavController) {
-    val viewModel: StoreViewModel = hiltViewModel()
+    val viewModel: ListApplicationsViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     val snackBarHostState = remember { SnackbarHostState() }
@@ -27,11 +26,11 @@ fun RuStoreScreen(navController: NavController) {
         }
     }
     when (uiState) {
-        is StoreUiState.Error -> {}
-        StoreUiState.Loading -> {}
-        is StoreUiState.Success -> {
+        is ListApplicationsUiState.Error -> {}
+        ListApplicationsUiState.Loading -> {}
+        is ListApplicationsUiState.Success -> {
             RuStoreContent(
-                content = uiState as StoreUiState.Success,
+                content = uiState as ListApplicationsUiState.Success,
                 onLogoClicked = { viewModel.onLogoClicked() },
                 onItemClick = { appId -> navController.navigate("detail/$appId") }
             )

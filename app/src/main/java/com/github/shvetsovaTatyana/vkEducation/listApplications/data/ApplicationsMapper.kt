@@ -1,6 +1,6 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.data
+package com.github.shvetsovaTatyana.vkEducation.listApplications.data
 
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.Application
+import com.github.shvetsovaTatyana.vkEducation.listApplications.domain.Application
 
 class ApplicationsMapper {
     fun toDomain(applicationsDto: ApplicationsDto): Application =

@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.presentation
+package com.github.shvetsovaTatyana.vkEducation.listApplications.presentation
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.Application
+import com.github.shvetsovaTatyana.vkEducation.listApplications.domain.Application
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 @Composable

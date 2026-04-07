@@ -1,7 +1,7 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.data
+package com.github.shvetsovaTatyana.vkEducation.listApplications.data
 
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.Application
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationsRepository
+import com.github.shvetsovaTatyana.vkEducation.listApplications.domain.Application
+import com.github.shvetsovaTatyana.vkEducation.listApplications.domain.ApplicationsRepository
 import javax.inject.Inject
 
 class ApplicationsRepositoryImpl @Inject constructor(

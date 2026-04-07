@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.presentation
+package com.github.shvetsovaTatyana.vkEducation.listApplications.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

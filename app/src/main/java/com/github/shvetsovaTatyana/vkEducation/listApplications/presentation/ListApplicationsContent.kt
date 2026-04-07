@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.presentation
+package com.github.shvetsovaTatyana.vkEducation.listApplications.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,14 +19,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.Application
+import com.github.shvetsovaTatyana.vkEducation.listApplications.domain.Application
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.Gray01
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.RuStoreBlue
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 
 @Composable
 fun RuStoreContent(
-    content: StoreUiState.Success,
+    content: ListApplicationsUiState.Success,
     onLogoClicked: () -> Unit,
     onItemClick: (String) -> Unit
 ) {
@@ -72,7 +72,7 @@ fun ContentRuStoreScreenPreview() = VkEducationTheme {
     //val navController = rememberNavController()
     RuStoreContent(
         //navController = navController,
-        content = StoreUiState.Success(
+        content = ListApplicationsUiState.Success(
             listOf(
                 Application(
                     id = "",

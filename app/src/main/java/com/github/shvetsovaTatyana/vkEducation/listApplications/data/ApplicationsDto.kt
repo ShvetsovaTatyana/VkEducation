@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.data
+package com.github.shvetsovaTatyana.vkEducation.listApplications.data
 
 import kotlinx.serialization.Serializable
 

@@ -21,6 +21,7 @@ class AppDetailsRepositoryImpl @Inject constructor(
         return dao.getAppDetailsById(id).onStart {
             val appDetails = dao.getAppDetailsById(id).firstOrNull()
             if (appDetails == null) {
+
                 val dto = api.getAppDetails(id = id)
                 val entity = mapper.toEntity(dto)
                 dao.insertAppDetails(entity)

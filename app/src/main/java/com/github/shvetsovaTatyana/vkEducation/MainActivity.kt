@@ -10,7 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.github.shvetsovaTatyana.vkEducation.appDetails.presentation.AppDetailsScreen
-import com.github.shvetsovaTatyana.vkEducation.ruStore.presentation.RuStoreScreen
+import com.github.shvetsovaTatyana.vkEducation.listApplications.presentation.RuStoreScreen
 import com.github.shvetsovaTatyana.vkEducation.ui.theme.VkEducationTheme
 import dagger.hilt.android.AndroidEntryPoint
 

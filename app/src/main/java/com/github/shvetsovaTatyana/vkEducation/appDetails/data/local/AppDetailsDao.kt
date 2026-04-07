@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface AppDetailsDao {
     @Query("SELECT * FROM app_details WHERE id = :id")
-    fun getAppDetailsById(id: String): Flow<AppDetailsEntity>
+    fun getAppDetailsById(id: String): Flow<AppDetailsEntity?>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAppDetails(appDetails: AppDetailsEntity): Long

@@ -1,4 +1,4 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.domain
+package com.github.shvetsovaTatyana.vkEducation.listApplications.domain
 
 data class Application(
     val id: String,

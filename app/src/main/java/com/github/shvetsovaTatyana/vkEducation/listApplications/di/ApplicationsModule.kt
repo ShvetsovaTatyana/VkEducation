@@ -1,9 +1,9 @@
-package com.github.shvetsovaTatyana.vkEducation.ruStore.di
+package com.github.shvetsovaTatyana.vkEducation.listApplications.di
 
-import com.github.shvetsovaTatyana.vkEducation.ruStore.data.ApplicationsApi
-import com.github.shvetsovaTatyana.vkEducation.ruStore.data.ApplicationsMapper
-import com.github.shvetsovaTatyana.vkEducation.ruStore.data.ApplicationsRepositoryImpl
-import com.github.shvetsovaTatyana.vkEducation.ruStore.domain.ApplicationsRepository
+import com.github.shvetsovaTatyana.vkEducation.listApplications.data.ApplicationsApi
+import com.github.shvetsovaTatyana.vkEducation.listApplications.data.ApplicationsMapper
+import com.github.shvetsovaTatyana.vkEducation.listApplications.data.ApplicationsRepositoryImpl
+import com.github.shvetsovaTatyana.vkEducation.listApplications.domain.ApplicationsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

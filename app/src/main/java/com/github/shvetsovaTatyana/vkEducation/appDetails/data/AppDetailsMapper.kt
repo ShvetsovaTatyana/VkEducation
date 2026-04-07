@@ -14,7 +14,7 @@ class AppDetailsMapper() {
             size = dto.size,
             iconUrl = dto.iconUrl,
             screenshotUrlList = dto.screenshotUrlList.joinToString(","),
-            description = dto.description
+            description = dto.description,
         )
         return entity
     }
